@@ -1,0 +1,6 @@
+{
+  "name": "Ehtshamul — Full Stack MERN Portfolio & CMS",
+  "description": "Full-stack developer portfolio with dynamic project and blog CMS, contact inbox, and JWT-protected admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

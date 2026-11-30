@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ehtshamul — Full Stack MERN Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="09ac74d15bf03aa2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#003441',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C5C',
+        'light-on-primary-container': '#87BBCE',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#482700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#623D13',
+        'light-on-tertiary-container': '#DDA975',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F9F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#F9F9FA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F5',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E2E4',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DCE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787C',
+        'light-outline-variant': '#C0C8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#F0F1F2',
+        'light-inverse-primary': '#9ACEE1',
+        'dark-primary': '#9ACEE1',
+        'dark-on-primary': '#003542',
+        'dark-primary-container': '#0F4C5C',
+        'dark-on-primary-container': '#87BBCE',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#F3BC87',
+        'dark-on-tertiary': '#492901',
+        'dark-tertiary-container': '#623D13',
+        'dark-on-tertiary-container': '#DDA975',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E2E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#37393B',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#282A2B',
+        'dark-surface-container-highest': '#333536',
+        'dark-on-surface': '#E1E2E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#C0C8CB',
+        'dark-outline': '#8A9295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E2E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#306576',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Site Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+        <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-label-md" data-design-text-token="label-md">E</span>
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ehtshamul</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#projects" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Projects</span>
+        </a>
+        <a href="#skills" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Skills</span>
+        </a>
+        <a href="#blog" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Blog</span>
+        </a>
+        <a href="#contact" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Contact</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../admin-login/AdminLogin.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">admin_panel_settings</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Admin login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            <span class="font-body text-label-md" data-design-text-token="label-md">Available for full-stack roles</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Building resilient MERN applications from database schema to UI.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            I am Ehtshamul, a full-stack web developer specializing in MongoDB, Express.js, React, and Node.js. I ship fast, JWT-secured web products with clean APIs and thoughtful interfaces.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#projects" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Explore projects</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+
+            <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Get in touch</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxj2UjgitxieIccfPfKz_GVRYU9tPULh9p9aaHRfuP_JYOE4pW_r-apvhxT1_AyUU-thPMtjOUknw_8fGvBG3dfhWEfX4Wm3wZ-CRS84kmKZLH8badLqka7qUmcjvsttP4l0TrCzM7xn5UvS2rSrLcNvNxIzxqNsaETzR8zDDaPFR1WrNTT-2Rb8Bok1lpFVD97SDpe7OmSECn2KL55NsBM6TyAPRSto1uAL4aHyBwwG-0dYXFYyEvr3kUzA" alt="Portrait of Ehtshamul, full-stack MERN developer" class="w-full aspect-square object-cover rounded-md" data-stitch-original-src="8ef8ad64003abff5===../../images/developer_portrait.jpg">
+            <div class="pt-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Ehtshamul</p>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">MERN Stack · REST APIs · JWT Auth</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">3+ yrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Selected projects
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Production-ready applications managed dynamically through the portfolio CMS.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 featured builds</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Project 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAX8-14SKJFn8Km6QLhBvZ8N2Y_bsBzMs9qGe5QqP5SjcVgG5Bb2_Jkzz2gSzcmNY3T6XIuPi7l0aXryNTjgL7d7aLARfT3vIJDlzF2hWOeY2W8vO81BAHySk7yLCaOVeVwKXLg-VIsDtQyF1UczkRCuW488YET3DQe3Xqy_1ke6s_QOrhN_Uo9HnS7Yn6HzJi-a0lkanayLASdzPndnlnmEv7QrhmiyrGuy_RvJAr-FGGFh0iXGN1_KA4" alt="TaskFlow MERN Workspace interface preview" class="w-full aspect-video object-cover border-b border-light-outline-variant" data-stitch-original-src="fe2ee0fc7507161c===../../images/project_taskflow.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">TaskFlow MERN Workspace</h3>
+                  <p class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">MongoDB · Express · React · JWT</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Collaborative sprint board with role-based access control, optimistic updates, and rate-limited REST endpoints.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">View live demo</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">GitHub</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAazikRSLnUfJ3I83AytHLVJM4areNsq2dHPB9lak9HKMPLumN3F5w0l2GC_pQwbku7rfHZ6bT-jUh27y3sfO7zOY6ZAt8rYj2HbYm-NBWENtMM8AG84vykdQ5I4LqPHnxl1yAdTOIuf5FG6jQFYVwMBq28fJd7YzeQU2h4C_wANqmMM3HsMFatT-ZFwAHnYfkcmNthQmP3nW8fS7EzqNxk1T6uhC9eiPLAjUDXATGn0lQuagHvCYo774I" alt="ShopPulse Analytics &amp; Inventory dashboard preview" class="w-full aspect-video object-cover border-b border-light-outline-variant" data-stitch-original-src="634bfb11277f4b25===../../images/project_commerce.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">ShopPulse Inventory API</h3>
+                  <p class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Node.js · MongoDB · Helmet · CORS</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Multi-warehouse order and stock tracking service with aggregation pipelines, webhook alerts, and CSV exports.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">View live demo</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">GitHub</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVgDQ21yTVrMh9vMUI4wFq3M0wc_ZrraZyLiimfYYJJiLlAe8otKUyTo4x-at-Y3jO5v54-FIDWrvdV-jEQdAaYXZpzx1GvnSh6I_POfkJrMpKLwsZCIvnkZaezz2R9KLS2trhPic1wrvPfjqlAUdSJFR2aAq_gNDD8FMsVAgIrVzsLsHZB_0f4fIN9Ed1lfBEjHqQJXy843Z_WNRrEhMLhH5kPeHn5qc8oFHA_6MXpELj05Od7H5_Ric" alt="DevNotes Markdown CMS preview" class="w-full aspect-video object-cover border-b border-light-outline-variant" data-stitch-original-src="e2cfeb115852e6ec===../../images/project_devnotes.jpg">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">DevNotes Markdown CMS</h3>
+                  <p class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Express · Mongoose · Bootstrap</p>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Lightweight publishing engine with draft/published workflows, image fallback handling, and instant search.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary hover:underline">
+                <span data-design-text-token="label-lg">View live demo</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#projects" class="inline-flex items-center gap-gutter-xs font-body text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+                <span data-design-text-token="label-md">GitHub</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills Section -->
+    <section id="skills" class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+          Technical stack
+        </h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Tools and security practices used across client interfaces, APIs, and data layers.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">web</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Frontend</h3>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Responsive mobile-first layouts, accessible forms, and dynamic client-side state updates without page reloads.
+          </p>
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">React</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">JavaScript ES6+</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Bootstrap 5</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">CSS3</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">dns</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Backend &amp; Data</h3>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Modular REST APIs, schema validation, CRUD controllers, and MongoDB aggregation queries.
+          </p>
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Node.js</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Express.js</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">MongoDB</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Mongoose</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">shield</span>
+            <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Auth &amp; Security</h3>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Hardened Express middleware stacks protecting admin routes and public contact endpoints.
+          </p>
+          <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">JWT</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Helmet</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Rate Limiting</span>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">CORS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Blog Posts Section -->
+    <section id="blog" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+      <div class="max-w-6xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Recent writing
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Engineering notes on Express security, MongoDB modeling, and frontend architecture.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 18, 2026 · 6 min read</p>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                Hardening Express APIs with Helmet, CORS, and Rate Limiting
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                A practical checklist for securing public portfolio endpoints and admin mutations against abuse.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary" data-design-text-token="label-lg">
+              Read article
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Nov 04, 2026 · 5 min read</p>
+              <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">
+                Designing Resilient Image Fallbacks for Dynamic CMS Cards
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                How to keep project and blog grids crisp when uploaded media fails or awaits optimization.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-primary" data-design-text-token="label-lg">
+              Read article
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-gutter-lg py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Start a conversation
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Looking for a full-stack MERN developer for your team or product? Send a message directly to my admin inbox—I typically reply within one business day.
+          </p>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">mail</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">hello@ehtshamul.dev</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-lg text-light-primary" aria-hidden="true">code</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">github.com/ehtshamul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl">
+          <form id="contact-form" class="flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Full name</span>
+                <input type="text" required placeholder="Sara Ahmed" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Email address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-body-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                  <input type="email" required placeholder="sara@company.io" inputmode="email" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                </div>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Message</span>
+              <textarea rows="4" required placeholder="Tell me about your project, timeline, or role..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change"></textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <span id="contact-status" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Protected by rate limiting and CORS validation.
+              </span>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Send message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface-container-low border-t border-light-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        © 2026 Ehtshamul. Built with MongoDB, Express, React &amp; Node.js.
+      </p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#projects" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          <span data-design-text-token="body-sm">Projects</span>
+        </a>
+        <a href="#blog" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+          <span data-design-text-token="body-sm">Blog</span>
+        </a>
+        <a href="../admin-login/AdminLogin.html" class="font-body text-body-sm text-light-primary hover:underline">
+          <span data-design-text-token="body-sm">Admin CMS</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('contact-status');
+    if (form && status) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = 'Message saved to admin inbox. Thank you for reaching out!';
+        status.className = 'font-body text-body-sm text-success';
+        form.reset();
+      });
+    }
+  </script>
+
+
+</body></html>
