@@ -1,5 +1,5 @@
 with seed_owner as (
-  select user_id from public.user_roles where role = 'admin' order by created_at asc nulls last limit 1
+  select user_id from public.user_roles where role = 'admin' order by granted_at asc nulls last limit 1
 )
 insert into public.site_profile (
   id, owner_id, brand_initial, brand_name, availability_text, hero_headline, hero_bio,

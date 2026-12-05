@@ -16,7 +16,7 @@ begin
   select ur.user_id into admin_id
   from public.user_roles ur
   where ur.role = 'admin'
-  order by ur.created_at asc nulls last
+  order by ur.granted_at asc nulls last
   limit 1;
 
   if admin_id is not null then
