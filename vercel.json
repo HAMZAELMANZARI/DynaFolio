@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/login", "destination": "/" },
+    { "source": "/signup", "destination": "/" },
+    { "source": "/account", "destination": "/" },
+    { "source": "/admin", "destination": "/" },
+    { "source": "/admin/login", "destination": "/" },
+    { "source": "/portfolios", "destination": "/" },
+    { "source": "/u/:slug", "destination": "/" }
+  ]
+}
