@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Portfolio Platform — multi-tenant portfolio and CMS">
+  <rect width="1200" height="400" fill="#003441"/>
+  <circle cx="1170" cy="30" r="200" fill="#0F4C5C" opacity="0.45"/>
+  <circle cx="40" cy="380" r="90" fill="#FD8A42" opacity="0.16"/>
+
+  <rect x="72" y="118" width="104" height="104" rx="24" fill="#0F4C5C"/>
+  <g transform="translate(53.6 99.6) scale(2.2)">
+    <rect x="18" y="16" width="9" height="32" fill="#F9F9FA"/>
+    <rect x="18" y="16" width="28" height="9" fill="#F9F9FA"/>
+    <rect x="18" y="27.5" width="20" height="9" fill="#FD8A42"/>
+    <rect x="18" y="39" width="28" height="9" fill="#F9F9FA"/>
+  </g>
+
+  <text x="208" y="166" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#F9F9FA">Portfolio Platform</text>
+  <text x="210" y="202" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#87BBCE">Multi-tenant portfolio &amp; CMS</text>
+  <rect x="210" y="218" width="56" height="4" rx="2" fill="#FD8A42"/>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#DFF1F7">
+    <rect x="210" y="242" width="96" height="34" rx="17" fill="#0F4C5C" stroke="#2A6675"/>
+    <text x="258" y="264" text-anchor="middle">Projects</text>
+    <rect x="316" y="242" width="108" height="34" rx="17" fill="#0F4C5C" stroke="#2A6675"/>
+    <text x="370" y="264" text-anchor="middle">Tech stack</text>
+    <rect x="434" y="242" width="70" height="34" rx="17" fill="#0F4C5C" stroke="#2A6675"/>
+    <text x="469" y="264" text-anchor="middle">Blog</text>
+    <rect x="514" y="242" width="92" height="34" rx="17" fill="#0F4C5C" stroke="#2A6675"/>
+    <text x="560" y="264" text-anchor="middle">Support</text>
+    <rect x="616" y="242" width="80" height="34" rx="17" fill="#0F4C5C" stroke="#2A6675"/>
+    <text x="656" y="264" text-anchor="middle">Admin</text>
+  </g>
+
+  <rect x="800" y="88" width="328" height="224" rx="16" fill="#F9F9FA"/>
+  <circle cx="822" cy="108" r="5" fill="#FD8A42"/>
+  <circle cx="838" cy="108" r="5" fill="#F2C14E"/>
+  <circle cx="854" cy="108" r="5" fill="#2A9D8F"/>
+  <line x1="800" y1="124" x2="1128" y2="124" stroke="#D9DADB"/>
+
+  <circle cx="836" cy="158" r="20" fill="#0F4C5C"/>
+  <text x="836" y="166" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#F9F9FA">P</text>
+  <rect x="868" y="146" width="150" height="9" rx="4" fill="#003441"/>
+  <rect x="868" y="162" width="104" height="7" rx="3" fill="#9AA6A9"/>
+  <line x1="820" y1="190" x2="1108" y2="190" stroke="#E2E6E8"/>
+
+  <g>
+    <rect x="820" y="204" width="88" height="88" rx="8" fill="#FFFFFF" stroke="#D9DADB"/>
+    <rect x="828" y="212" width="72" height="38" rx="6" fill="#0F4C5C"/>
+    <rect x="828" y="258" width="60" height="6" rx="3" fill="#003441"/>
+    <rect x="828" y="270" width="44" height="5" rx="2.5" fill="#9AA6A9"/>
+    <rect x="828" y="281" width="52" height="5" rx="2.5" fill="#D9DADB"/>
+
+    <rect x="918" y="204" width="88" height="88" rx="8" fill="#FFFFFF" stroke="#D9DADB"/>
+    <rect x="926" y="212" width="72" height="38" rx="6" fill="#1B5E6E"/>
+    <rect x="926" y="258" width="60" height="6" rx="3" fill="#003441"/>
+    <rect x="926" y="270" width="44" height="5" rx="2.5" fill="#9AA6A9"/>
+    <rect x="926" y="281" width="52" height="5" rx="2.5" fill="#D9DADB"/>
+
+    <rect x="1016" y="204" width="88" height="88" rx="8" fill="#FFFFFF" stroke="#D9DADB"/>
+    <rect x="1024" y="212" width="72" height="38" rx="6" fill="#FD8A42"/>
+    <rect x="1024" y="258" width="60" height="6" rx="3" fill="#003441"/>
+    <rect x="1024" y="270" width="44" height="5" rx="2.5" fill="#9AA6A9"/>
+    <rect x="1024" y="281" width="52" height="5" rx="2.5" fill="#D9DADB"/>
+  </g>
+</svg>

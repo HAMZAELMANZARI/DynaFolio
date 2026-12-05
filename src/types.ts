@@ -95,6 +95,12 @@ export interface PortfolioOverviewMetrics {
   totalMessages: number;
 }
 
+export interface PublicPortfolioUser {
+  slug: string;
+  name: string;
+  headline: string;
+}
+
 export interface PublicPortfolioResponse {
   profile: SiteProfile;
   projects: Project[];
@@ -102,6 +108,11 @@ export interface PublicPortfolioResponse {
   blogs: BlogPost[];
   portraitUrl?: string;
   databaseMode: DatabaseMode;
+  user?: PublicPortfolioUser;
+}
+
+export interface PublicDirectoryResponse {
+  users: PublicPortfolioUser[];
 }
 
 export interface AdminOverviewResponse {
@@ -127,6 +138,8 @@ export interface AuthSession {
   token: string;
   email: string;
   expiresAt: number;
+  role?: 'admin' | 'reviewer' | 'member';
+  userId?: string;
 }
 
 export interface AuthStatusResponse {
@@ -134,4 +147,88 @@ export interface AuthStatusResponse {
   adminEmail: string;
   databaseMode: DatabaseMode;
   supabaseUrl: string;
+}
+
+export interface SignupResult {
+  requiresConfirmation: true;
+  email: string;
+  userId?: string;
+}
+
+export type AppRole = 'admin' | 'reviewer' | 'member';
+
+export interface TeamMember {
+  id: string;
+  email: string;
+  display_name: string | null;
+  status: string;
+  created_at: string;
+  roles: AppRole[];
+}
+
+export interface Invitation {
+  id: string;
+  email: string;
+  role: AppRole;
+  expires_at: string;
+  accepted_at: string | null;
+  created_at: string;
+}
+
+export interface CreateInvitationResult {
+  invitation: { email: string; role: AppRole; expiresAt: string };
+  acceptToken: string;
+  acceptUrl: string;
+}
+
+export type IssueStatus = 'open' | 'in_progress' | 'resolved';
+export type IssuePriority = 'low' | 'normal' | 'high';
+
+export interface SupportIssueSummary {
+  id: string;
+  user_id?: string;
+  subject: string;
+  status: IssueStatus;
+  priority: IssuePriority;
+  created_at: string;
+  updated_at: string;
+  resolved_at: string | null;
+  user_email?: string;
+  user_name?: string;
+}
+
+export interface SupportMessage {
+  id: string;
+  author_id: string;
+  body: string;
+  is_solution: boolean;
+  created_at: string;
+}
+
+export interface AccountProfile {
+  id: string;
+  email: string;
+  display_name: string;
+  status: string;
+  created_at: string;
+  portfolio_slug?: string | null;
+}
+
+export interface AccountOverviewResponse {
+  profile: AccountProfile | null;
+  issues: SupportIssueSummary[];
+  counts: { open: number; inProgress: number; resolved: number };
+}
+
+export interface SupportIssueDetail {
+  issue: SupportIssueSummary & { body: string };
+  messages: SupportMessage[];
+  authors: Array<{ id: string; display_name: string; email: string }>;
+}
+
+export interface SupportSummary {
+  totalUsers: number;
+  newUsers7d: number;
+  openIssues: number;
+  resolvedIssues: number;
 }

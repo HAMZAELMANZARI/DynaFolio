@@ -2,11 +2,19 @@ import { useCallback, useEffect, useState } from 'react';
 import { getStoredSession, verifyAdminSession } from './lib/api';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { AdminLogin } from './pages/AdminLogin';
+import { HomePage } from './pages/HomePage';
+import { PortfolioDirectory } from './pages/PortfolioDirectory';
 import { PublicPortfolio } from './pages/PublicPortfolio';
+import { UserAccount } from './pages/UserAccount';
 
 function normalizePath(pathname: string): string {
   if (pathname.startsWith('/admin/login')) return '/admin/login';
   if (pathname.startsWith('/admin')) return '/admin';
+  if (pathname.startsWith('/signup')) return '/signup';
+  if (pathname.startsWith('/login')) return '/login';
+  if (pathname.startsWith('/account')) return '/account';
+  if (pathname.startsWith('/portfolios')) return '/portfolios';
+  if (pathname.startsWith('/u/')) return pathname.replace(/\/+$/, '') || '/';
   return '/';
 }
 
@@ -34,13 +42,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (route === '/admin/login') {
-      document.title = 'Admin Login — Ehtshamul Portfolio';
-    } else if (route === '/admin') {
-      document.title = 'Admin Content Dashboard — Ehtshamul Portfolio';
-    } else {
-      document.title = 'Ehtshamul — Full Stack MERN Developer';
-    }
+    if (route === '/admin/login') document.title = 'Admin Login — Portfolio Platform';
+    else if (route === '/signup') document.title = 'Create Account — Portfolio Platform';
+    else if (route === '/login' || route === '/account') document.title = 'My Account — Portfolio Platform';
+    else if (route === '/admin') document.title = 'Admin Dashboard — Portfolio Platform';
+    else if (route === '/portfolios') document.title = 'Portfolios — Portfolio Platform';
+    else if (route.startsWith('/u/')) document.title = 'Portfolio — Portfolio Platform';
+    else document.title = 'Portfolio Platform — Build, Publish, Share';
   }, [route]);
 
   useEffect(() => {
@@ -69,6 +77,15 @@ export default function App() {
     return <AdminLogin onNavigate={navigate} />;
   }
 
+  if (route === '/login' || route === '/signup' || route === '/account') {
+    return (
+      <UserAccount
+        onNavigate={navigate}
+        initialMode={route === '/signup' ? 'signup' : 'login'}
+      />
+    );
+  }
+
   if (route === '/admin') {
     if (checkingAuth) {
       return (
@@ -80,5 +97,14 @@ export default function App() {
     return <AdminDashboard onNavigate={navigate} />;
   }
 
-  return <PublicPortfolio onNavigate={navigate} />;
+  if (route === '/portfolios') {
+    return <PortfolioDirectory onNavigate={navigate} />;
+  }
+
+  if (route.startsWith('/u/')) {
+    const userSlug = route.slice(3).split('/')[0];
+    return <PublicPortfolio onNavigate={navigate} userSlug={userSlug} />;
+  }
+
+  return <HomePage onNavigate={navigate} />;
 }

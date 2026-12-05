@@ -1,34 +1,87 @@
 import type {
+  AccountOverviewResponse,
   AdminOverviewResponse,
+  AppRole,
   AuthSession,
   AuthStatusResponse,
   BlogPost,
+  CreateInvitationResult,
+  Invitation,
+  IssuePriority,
+  IssueStatus,
   Project,
+  PublicDirectoryResponse,
   PublicPortfolioResponse,
+  PublicPortfolioUser,
   PublishStatus,
+  SignupResult,
   SiteProfile,
   StorageSyncResult,
+  SupportIssueDetail,
+  SupportIssueSummary,
+  SupportMessage,
+  SupportSummary,
+  TeamMember,
   TechIconName,
   TechStackCategory,
 } from '../types';
 
-let memorySession: AuthSession | null = null;
+export type { PublicPortfolioUser } from '../types';
+
+const SESSION_STORAGE_KEY = 'portfolio.auth.session';
+
+function isSessionValid(session: AuthSession | null): session is AuthSession {
+  return Boolean(session && Number.isFinite(session.expiresAt) && Date.now() < session.expiresAt);
+}
+
+function sessionMetadata(session: AuthSession): AuthSession {
+  return { ...session, token: '' };
+}
+
+function readPersistedSession(): AuthSession | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as AuthSession;
+    if (!isSessionValid(parsed)) {
+      window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      return null;
+    }
+    return sessionMetadata(parsed);
+  } catch {
+    return null;
+  }
+}
+
+let memorySession: AuthSession | null = readPersistedSession();
 
 export function getStoredSession(): AuthSession | null {
-  if (!memorySession) return null;
-  if (Date.now() >= memorySession.expiresAt) {
-    memorySession = null;
+  if (!isSessionValid(memorySession)) {
+    clearStoredSession();
     return null;
   }
   return memorySession;
 }
 
 export function saveStoredSession(session: AuthSession): void {
-  memorySession = session;
+  memorySession = sessionMetadata(session);
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(memorySession));
+  } catch {
+    // Persistence is best-effort; the in-memory session still works.
+  }
 }
 
 export function clearStoredSession(): void {
   memorySession = null;
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
+  } catch {
+    // Ignore storage failures.
+  }
 }
 
 export class ApiError extends Error {
@@ -48,15 +101,11 @@ async function apiRequest<T>(
   if (!headers.has('Content-Type') && options.body) {
     headers.set('Content-Type', 'application/json');
   }
-  if (requireAuth) {
-    const session = getStoredSession();
-    if (!session) {
-      throw new ApiError('Authentication required.', 401);
-    }
-    headers.set('Authorization', `Bearer ${session.token}`);
+  if (requireAuth && !getStoredSession()) {
+    throw new ApiError('Authentication required.', 401);
   }
 
-  const res = await fetch(url, { ...options, headers });
+  const res = await fetch(url, { ...options, headers, credentials: 'include' });
   const data = (await res.json().catch(() => ({}))) as { error?: string } & T;
   if (!res.ok) {
     if (res.status === 401 && requireAuth) {
@@ -67,12 +116,18 @@ async function apiRequest<T>(
   return data;
 }
 
-export async function fetchPublicPortfolio(): Promise<PublicPortfolioResponse> {
-  return apiRequest<PublicPortfolioResponse>('/api/public/portfolio');
+export async function fetchPublicPortfolio(userSlug?: string): Promise<PublicPortfolioResponse> {
+  const q = userSlug ? `?user=${encodeURIComponent(userSlug)}` : '';
+  return apiRequest<PublicPortfolioResponse>(`/api/public/portfolio${q}`);
 }
 
-export async function recordBlogRead(blogId: string): Promise<{ reads: number }> {
-  return apiRequest<{ reads: number }>(`/api/public/blogs/${encodeURIComponent(blogId)}/read`, {
+export async function fetchPublicDirectory(): Promise<PublicDirectoryResponse> {
+  return apiRequest<PublicDirectoryResponse>('/api/public/users');
+}
+
+export async function recordBlogRead(blogId: string, userSlug?: string): Promise<{ reads: number }> {
+  const q = userSlug ? `?user=${encodeURIComponent(userSlug)}` : '';
+  return apiRequest<{ reads: number }>(`/api/public/blogs/${encodeURIComponent(blogId)}/read${q}`, {
     method: 'POST',
   });
 }
@@ -81,8 +136,9 @@ export async function submitContactMessage(payload: {
   name: string;
   email: string;
   message: string;
-}): Promise<void> {
-  await apiRequest('/api/messages', {
+}, userSlug?: string): Promise<void> {
+  const q = userSlug ? `?user=${encodeURIComponent(userSlug)}` : '';
+  await apiRequest(`/api/messages${q}`, {
     method: 'POST',
     body: JSON.stringify(payload),
   });
@@ -118,6 +174,55 @@ export async function loginAdmin(payload: {
   return session;
 }
 
+export async function acceptInvitation(payload: {
+  token: string;
+  password: string;
+}): Promise<AuthSession> {
+  const session = await apiRequest<AuthSession>('/api/auth/accept-invite', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  saveStoredSession(session);
+  return session;
+}
+
+export async function fetchTeamMembers(): Promise<{ users: TeamMember[] }> {
+  return apiRequest<{ users: TeamMember[] }>('/api/admin/users', {}, true);
+}
+
+export async function fetchInvitations(): Promise<{ invitations: Invitation[] }> {
+  return apiRequest<{ invitations: Invitation[] }>('/api/admin/invitations', {}, true);
+}
+
+export async function createInvitation(payload: {
+  email: string;
+  role: AppRole;
+}): Promise<CreateInvitationResult> {
+  return apiRequest<CreateInvitationResult>('/api/admin/invitations', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }, true);
+}
+
+export async function revokeInvitation(id: string): Promise<void> {
+  await apiRequest<void>(
+    `/api/admin/invitations/${encodeURIComponent(id)}`,
+    { method: 'DELETE' },
+    true,
+  );
+}
+
+export async function updateUserRole(
+  userId: string,
+  role: AppRole,
+): Promise<{ ok: boolean; role: AppRole }> {
+  return apiRequest<{ ok: boolean; role: AppRole }>(
+    `/api/admin/users/${encodeURIComponent(userId)}/role`,
+    { method: 'PATCH', body: JSON.stringify({ role }) },
+    true,
+  );
+}
+
 export async function verifyAdminSession(): Promise<boolean> {
   const session = getStoredSession();
   if (!session) return false;
@@ -131,6 +236,10 @@ export async function verifyAdminSession(): Promise<boolean> {
 
 export async function fetchAdminOverview(): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>('/api/admin/overview', {}, true);
+}
+
+export async function fetchAccountDashboard(): Promise<AdminOverviewResponse> {
+  return apiRequest<AdminOverviewResponse>('/api/account/dashboard', {}, true);
 }
 
 export async function fetchSupabaseSchema(): Promise<string> {
@@ -154,7 +263,7 @@ export async function uploadImageToStorage(payload: {
   dataBase64: string;
 }): Promise<{ publicUrl: string; path: string }> {
   return apiRequest<{ publicUrl: string; path: string }>(
-    '/api/admin/storage/upload',
+    '/api/account/storage/upload',
     {
       method: 'POST',
       body: JSON.stringify(payload),
@@ -176,7 +285,7 @@ export interface ProjectInput {
 
 export async function createProject(input: ProjectInput): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    '/api/admin/projects',
+    '/api/account/projects',
     {
       method: 'POST',
       body: JSON.stringify(input),
@@ -190,7 +299,7 @@ export async function updateProject(
   input: Partial<ProjectInput>,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/projects/${encodeURIComponent(id)}`,
+    `/api/account/projects/${encodeURIComponent(id)}`,
     {
       method: 'PATCH',
       body: JSON.stringify(input),
@@ -201,7 +310,7 @@ export async function updateProject(
 
 export async function deleteProject(id: string): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/projects/${encodeURIComponent(id)}`,
+    `/api/account/projects/${encodeURIComponent(id)}`,
     {
       method: 'DELETE',
     },
@@ -220,7 +329,7 @@ export interface BlogInput {
 
 export async function createBlog(input: BlogInput): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    '/api/admin/blogs',
+    '/api/account/blogs',
     {
       method: 'POST',
       body: JSON.stringify(input),
@@ -234,7 +343,7 @@ export async function updateBlog(
   input: Partial<BlogInput>,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/blogs/${encodeURIComponent(id)}`,
+    `/api/account/blogs/${encodeURIComponent(id)}`,
     {
       method: 'PATCH',
       body: JSON.stringify(input),
@@ -245,7 +354,7 @@ export async function updateBlog(
 
 export async function deleteBlog(id: string): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/blogs/${encodeURIComponent(id)}`,
+    `/api/account/blogs/${encodeURIComponent(id)}`,
     {
       method: 'DELETE',
     },
@@ -258,7 +367,7 @@ export async function toggleMessageRead(
   read: boolean,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/messages/${encodeURIComponent(id)}`,
+    `/api/account/messages/${encodeURIComponent(id)}`,
     {
       method: 'PATCH',
       body: JSON.stringify({ read }),
@@ -269,7 +378,7 @@ export async function toggleMessageRead(
 
 export async function markAllMessagesRead(): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    '/api/admin/messages/mark-all-read',
+    '/api/account/messages/mark-all-read',
     {
       method: 'POST',
     },
@@ -279,7 +388,7 @@ export async function markAllMessagesRead(): Promise<AdminOverviewResponse> {
 
 export async function deleteMessage(id: string): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/messages/${encodeURIComponent(id)}`,
+    `/api/account/messages/${encodeURIComponent(id)}`,
     {
       method: 'DELETE',
     },
@@ -293,7 +402,7 @@ export async function updateSiteProfile(
   input: Partial<SiteProfileInput>,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    '/api/admin/profile',
+    '/api/account/site-profile',
     {
       method: 'PATCH',
       body: JSON.stringify(input),
@@ -313,7 +422,7 @@ export interface TechStackInput {
 
 export async function createTechStack(input: TechStackInput): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    '/api/admin/tech-stacks',
+    '/api/account/tech-stacks',
     {
       method: 'POST',
       body: JSON.stringify(input),
@@ -327,7 +436,7 @@ export async function updateTechStack(
   input: Partial<TechStackInput>,
 ): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/tech-stacks/${encodeURIComponent(id)}`,
+    `/api/account/tech-stacks/${encodeURIComponent(id)}`,
     {
       method: 'PATCH',
       body: JSON.stringify(input),
@@ -338,7 +447,7 @@ export async function updateTechStack(
 
 export async function deleteTechStack(id: string): Promise<AdminOverviewResponse> {
   return apiRequest<AdminOverviewResponse>(
-    `/api/admin/tech-stacks/${encodeURIComponent(id)}`,
+    `/api/account/tech-stacks/${encodeURIComponent(id)}`,
     {
       method: 'DELETE',
     },
@@ -347,3 +456,126 @@ export async function deleteTechStack(id: string): Promise<AdminOverviewResponse
 }
 
 export type { Project, BlogPost, SiteProfile, TechStackCategory };
+
+export async function signupUser(payload: {
+  email: string;
+  password: string;
+  displayName?: string;
+}): Promise<SignupResult> {
+  return apiRequest<SignupResult>('/api/auth/signup', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function loginUser(payload: {
+  email: string;
+  password: string;
+}): Promise<AuthSession> {
+  const session = await apiRequest<AuthSession>('/api/auth/user-login', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  saveStoredSession(session);
+  return session;
+}
+
+export function signOutUser(): void {
+  clearStoredSession();
+  if (typeof window === 'undefined') return;
+  void fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+}
+
+export async function fetchAccountOverview(): Promise<AccountOverviewResponse> {
+  return apiRequest<AccountOverviewResponse>('/api/account/overview', {}, true);
+}
+
+export async function updateAccountProfile(displayName: string): Promise<void> {
+  await apiRequest('/api/account/profile', {
+    method: 'PATCH',
+    body: JSON.stringify({ displayName }),
+  }, true);
+}
+
+export async function deleteAccount(confirm: string): Promise<void> {
+  await apiRequest('/api/account', {
+    method: 'DELETE',
+    body: JSON.stringify({ confirm }),
+  }, true);
+}
+
+export async function createIssue(payload: {
+  subject: string;
+  body: string;
+}): Promise<{ issue: SupportIssueSummary }> {
+  return apiRequest<{ issue: SupportIssueSummary }>('/api/account/issues', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }, true);
+}
+
+export async function fetchAccountIssue(id: string): Promise<SupportIssueDetail> {
+  return apiRequest<SupportIssueDetail>(
+    `/api/account/issues/${encodeURIComponent(id)}`,
+    {},
+    true,
+  );
+}
+
+export async function sendAccountMessage(
+  issueId: string,
+  body: string,
+): Promise<{ message: SupportMessage }> {
+  return apiRequest<{ message: SupportMessage }>(
+    `/api/account/issues/${encodeURIComponent(issueId)}/messages`,
+    { method: 'POST', body: JSON.stringify({ body }) },
+    true,
+  );
+}
+
+export async function fetchSupportSummary(): Promise<SupportSummary> {
+  return apiRequest<SupportSummary>('/api/admin/support/summary', {}, true);
+}
+
+export async function fetchAdminIssues(status?: IssueStatus | 'all'): Promise<{
+  issues: SupportIssueSummary[];
+}> {
+  const query =
+    status && status !== 'all' ? `?status=${encodeURIComponent(status)}` : '';
+  return apiRequest<{ issues: SupportIssueSummary[] }>(
+    `/api/admin/issues${query}`,
+    {},
+    true,
+  );
+}
+
+export async function fetchAdminIssue(id: string): Promise<SupportIssueDetail> {
+  return apiRequest<SupportIssueDetail>(
+    `/api/admin/issues/${encodeURIComponent(id)}`,
+    {},
+    true,
+  );
+}
+
+export async function replyToIssue(
+  id: string,
+  body: string,
+  isSolution = false,
+): Promise<{ message: SupportMessage; issue: SupportIssueSummary }> {
+  return apiRequest<{ message: SupportMessage; issue: SupportIssueSummary }>(
+    `/api/admin/issues/${encodeURIComponent(id)}/messages`,
+    { method: 'POST', body: JSON.stringify({ body, isSolution }) },
+    true,
+  );
+}
+
+export async function updateIssue(
+  id: string,
+  patch: { status?: IssueStatus; priority?: IssuePriority },
+): Promise<{ issue: SupportIssueSummary }> {
+  return apiRequest<{ issue: SupportIssueSummary }>(
+    `/api/admin/issues/${encodeURIComponent(id)}`,
+    { method: 'PATCH', body: JSON.stringify(patch) },
+    true,
+  );
+}

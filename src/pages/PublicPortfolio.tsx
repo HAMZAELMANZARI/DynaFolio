@@ -2,12 +2,14 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ResilientImage } from '../components/ResilientImage';
 import { RevealCard } from '../components/RevealCard';
 import {
+  fetchPublicDirectory,
   fetchPublicPortfolio,
   getStoredSession,
   recordBlogRead,
   submitContactMessage,
   type BlogPost,
   type Project,
+  type PublicPortfolioUser,
   type SiteProfile,
   type TechStackCategory,
 } from '../lib/api';
@@ -21,14 +23,17 @@ const PORTRAIT_URL = '/src/assets/images/developer_portrait_1796043857192.jpg';
 
 interface PublicPortfolioProps {
   onNavigate: (path: string) => void;
+  userSlug?: string;
 }
 
-export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
+export function PublicPortfolio({ onNavigate, userSlug }: PublicPortfolioProps) {
   const [profile, setProfile] = useState<SiteProfile>(DEFAULT_SITE_PROFILE);
   const [projects, setProjects] = useState<Project[]>([]);
   const [techStacks, setTechStacks] = useState<TechStackCategory[]>([]);
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [portraitUrl, setPortraitUrl] = useState<string>(PORTRAIT_URL);
+  const [directory, setDirectory] = useState<PublicPortfolioUser[]>([]);
+  const [activeUser, setActiveUser] = useState<PublicPortfolioUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -49,37 +54,33 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
     text: 'Protected by rate limiting and CORS validation.',
   });
 
-  const hasSession = Boolean(getStoredSession());
+  const session = getStoredSession();
+  const hasSession = Boolean(session);
+  const isAdmin = session?.role === 'admin';
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    fetchPublicPortfolio()
-      .then((data) => {
+    Promise.all([fetchPublicPortfolio(userSlug), fetchPublicDirectory().catch(() => ({ users: [] }))])
+      .then(([data, dir]) => {
         if (!active) return;
-        if (data.profile) {
-          setProfile(data.profile);
-        }
+        if (data.profile) setProfile(data.profile);
         setProjects(data.projects);
         setTechStacks(data.techStacks ?? []);
         setBlogs(data.blogs);
+        setDirectory(dir.users || []);
+        setActiveUser(data.user ?? null);
         const resolvedPortrait = data.profile?.portraitUrl || data.portraitUrl;
-        if (resolvedPortrait) {
-          setPortraitUrl(resolvedPortrait);
-        }
+        if (resolvedPortrait) setPortraitUrl(resolvedPortrait);
         setLoadError(null);
       })
       .catch((err) => {
         if (!active) return;
         setLoadError(err instanceof Error ? err.message : 'Unable to load portfolio content.');
       })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [userSlug]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -102,13 +103,9 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
   async function handleOpenBlog(post: BlogPost) {
     setSelectedBlog(post);
     try {
-      const result = await recordBlogRead(post.id);
-      setBlogs((prev) =>
-        prev.map((item) => (item.id === post.id ? { ...item, reads: result.reads } : item)),
-      );
-      setSelectedBlog((prev) =>
-        prev && prev.id === post.id ? { ...prev, reads: result.reads } : prev,
-      );
+      const result = await recordBlogRead(post.id, activeUser?.slug || userSlug);
+      setBlogs((prev) => prev.map((item) => (item.id === post.id ? { ...item, reads: result.reads } : item)));
+      setSelectedBlog((prev) => (prev && prev.id === post.id ? { ...prev, reads: result.reads } : prev));
     } catch {
       // Non-blocking telemetry increment
     }
@@ -128,13 +125,13 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
     setSubmitting(true);
     setContactStatus({ type: 'idle', text: 'Sending message to admin inbox...' });
     try {
-      await submitContactMessage({ name, email, message });
+      await submitContactMessage({ name, email, message }, activeUser?.slug || userSlug);
       setName('');
       setEmail('');
       setMessage('');
       setContactStatus({
         type: 'success',
-        text: 'Message saved to admin inbox. Thank you for reaching out!',
+        text: 'Message sent. Thank you for reaching out!',
       });
     } catch (err) {
       setContactStatus({
@@ -147,7 +144,11 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
   }
 
   function handleAdminClick() {
-    onNavigate(hasSession ? '/admin' : '/admin/login');
+    onNavigate(isAdmin ? '/admin' : '/admin/login');
+  }
+
+  function handleAccountClick() {
+    onNavigate(hasSession ? '/account' : '/login');
   }
 
   return (
@@ -197,87 +198,51 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
           <div className="flex items-center gap-gutter-sm shrink-0">
             <button
               type="button"
-              onClick={handleAdminClick}
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-out whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={handleAccountClick}
+              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-out whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span
-                className="material-symbols-outlined text-body-lg text-light-on-surface-variant"
-                aria-hidden="true"
-              >
-                admin_panel_settings
+              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                account_circle
               </span>
               <span className="font-body text-label-lg">
-                {hasSession ? 'Admin CMS' : 'Admin login'}
+                {hasSession ? 'My account' : 'Sign in'}
               </span>
             </button>
+            {/* Admin access is intentionally hidden from public UI. Use /admin/login directly. */}
           </div>
         </div>
       </header>
 
       <main id="top" className="flex-1">
         {/* Hero Section */}
-        <section className="max-w-6xl mx-auto px-gutter-lg py-section">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-              <div className="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-success-container text-on-success-container">
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  check_circle
-                </span>
-                <span className="font-body text-label-md">{profile.availabilityText}</span>
+        <section className="bg-light-surface-container-low border-b border-light-outline-variant">
+          <div className="max-w-6xl mx-auto px-gutter-lg py-section-gap-sm">
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-section-gap-sm items-center">
+              <div className="lg:col-span-7 animate-fade-in-up" style={{ animationDelay: '100ms' }}>
+                <p className="font-mono text-label-lg text-light-primary uppercase tracking-[0.14em] mb-gutter-md">{profile.availabilityText}</p>
+                <h1 className="font-headline text-display-lg text-light-on-surface leading-none mb-gutter-xl">{profile.heroHeadline}</h1>
+                <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">{profile.heroBio}</p>
+                <div className="flex flex-wrap items-center gap-gutter-md">
+                  <a href="#projects" className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0">
+                    <span className="font-body text-label-lg">Explore projects</span>
+                    <span className="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_downward</span>
+                  </a>
+                  <a href="#contact" className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors whitespace-nowrap shrink-0">
+                    <span className="font-body text-label-lg">Get in touch</span>
+                  </a>
+                </div>
               </div>
-
-              <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-                {profile.heroHeadline}
-              </h1>
-
-              <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
-                {profile.heroBio}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-gutter-md">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-out whitespace-nowrap shrink-0"
-                >
-                  <span className="font-body text-label-lg">Explore projects</span>
-                  <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                    arrow_downward
-                  </span>
-                </a>
-
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-out whitespace-nowrap shrink-0"
-                >
-                  <span className="font-body text-label-lg">Get in touch</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
-                <ResilientImage
-                  src={portraitUrl}
-                  fallbackSrc={PORTRAIT_URL}
-                  alt={`Portrait of ${profile.portraitTitle}`}
-                  fallbackTitle={profile.portraitTitle}
-                  fallbackSubtitle={profile.portraitSubtitle}
-                  fallbackIcon="person"
-                  aspectClass="aspect-square"
-                  className="rounded-md"
-                />
-                <div className="pt-gutter-md flex items-center justify-between gap-gutter-md">
-                  <div>
-                    <p className="font-headline text-title-md text-light-on-surface">
-                      {profile.portraitTitle}
-                    </p>
-                    <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                      {profile.portraitSubtitle}
-                    </p>
+              <div className="lg:col-span-5">
+                <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md">
+                  <ResilientImage src={portraitUrl} fallbackSrc={PORTRAIT_URL} alt={`Portrait of ${profile.portraitTitle}`} fallbackTitle={profile.portraitTitle} fallbackSubtitle={profile.portraitSubtitle} fallbackIcon="person" aspectClass="aspect-square" className="rounded-md" />
+                  <div className="pt-gutter-md flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <p className="font-headline text-title-md text-light-on-surface">{profile.portraitTitle}</p>
+                      <p className="font-mono text-mono-sm text-light-on-surface-variant">{profile.portraitSubtitle}</p>
+                    </div>
+                    <span className="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0">{profile.experienceLabel}</span>
                   </div>
-                  <span className="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0">
-                    {profile.experienceLabel}
-                  </span>
                 </div>
               </div>
             </div>
@@ -677,10 +642,17 @@ export function PublicPortfolio({ onNavigate }: PublicPortfolioProps) {
             </a>
             <button
               type="button"
-              onClick={handleAdminClick}
+              onClick={handleAccountClick}
               className="font-body text-body-sm text-light-primary hover:underline cursor-pointer"
             >
-              Admin CMS
+              {hasSession ? 'My account' : 'Sign in'}
+            </button>
+            <button
+              type="button"
+              onClick={handleAdminClick}
+              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary cursor-pointer"
+            >
+              {isAdmin ? 'Admin CMS' : 'Admin login'}
             </button>
           </div>
         </div>
