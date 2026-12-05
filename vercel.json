@@ -1,4 +1,5 @@
 {
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/login", "destination": "/" },
     { "source": "/signup", "destination": "/" },
