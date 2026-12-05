@@ -4,13 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build",
-    "start": "node server.ts",
-    "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "dev": "tsx backend/server.ts",
+    "build": "vite build --config frontend/vite.config.ts",
+    "start": "tsx backend/server.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
+    "clean": "rm -rf dist backend/server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/portfolioUtils.test.ts tests/unit/*.test.ts tests/http/*.test.ts"
+    "test": "tsx --test shared/portfolioUtils.test.ts backend/tests/unit/*.test.ts backend/tests/http/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

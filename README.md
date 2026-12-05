@@ -75,11 +75,18 @@ Full documentation is in [`doc/`](./doc/README.md):
 ## Project structure
 
 ```
-server.ts / server-kernel.ts   Express app, shared server core
-server/routes/                 Public, auth, account, admin routes
-src/                           React SPA (pages, components, lib, types)
+frontend/                      React SPA, Vite config, public assets
+  index.html
+  src/                         Pages, components, API client, browser Supabase client
+  public/
+  vite.config.ts
+backend/                       Express app and server-side code
+  server.ts                    App factory + dev/prod serving
+  server-kernel.ts             Shared server core
+  server/routes/               Public, auth, account, admin routes
+  tests/                       Unit and HTTP regression tests
+shared/                        Domain types and pure utilities used by both layers
 supabase/                      Schema, migrations, seed data
-tests/                         Unit and HTTP regression tests
 doc/                           Documentation
 design/                        HTML mockups and original brief
 ```
