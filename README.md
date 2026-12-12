@@ -90,3 +90,6 @@ supabase/                      Schema, migrations, seed data
 doc/                           Documentation
 design/                        HTML mockups and original brief
 ```
+
+## Build
+Designed and executed with the help of an assistant agent

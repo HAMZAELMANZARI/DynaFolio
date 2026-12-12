@@ -31,7 +31,7 @@ export function PortfolioDirectory({ onNavigate }: PortfolioDirectoryProps) {
       <header className="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant">
         <div className="max-w-6xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
           <button type="button" onClick={() => onNavigate('/')} className="flex items-center gap-gutter-sm cursor-pointer">
-            <img src="/favicon.svg" alt="" aria-hidden="true" className="w-9 h-9 rounded-lg" />
+            <img src="/favicon.svg" alt="logo of DynaFolio" aria-hidden="true" className="w-9 h-9 rounded-lg" />
             <div className="text-left">
               <p className="font-headline text-title-md leading-none">Portfolio Platform</p>
               <p className="font-mono text-[11px] text-light-on-surface-variant tracking-[0.08em] uppercase mt-1">Directory</p>
