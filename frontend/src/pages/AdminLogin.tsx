@@ -130,9 +130,7 @@ export function AdminLogin({ onNavigate }: AdminLoginProps) {
         <div className="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs">
             <div className="flex items-center gap-gutter-sm mb-gutter-xs">
-              <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-label-lg">
-                E
-              </span>
+              <img src="/favicon.svg" alt="logo of DynaFolio" aria-hidden="true" className="w-9 h-9 rounded-lg" />
               <span className="font-mono text-mono-sm text-light-secondary">Admin Portal</span>
             </div>
             <h1 className="font-headline text-headline-md text-light-on-surface">
@@ -176,7 +174,7 @@ export function AdminLogin({ onNavigate }: AdminLoginProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@ehtshamul.dev"
+                    placeholder="example@gmail.com"
                     inputMode="email"
                     autoComplete="username"
                     className="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-out"
@@ -312,16 +310,13 @@ export function AdminLogin({ onNavigate }: AdminLoginProps) {
             >
               Regular user? Go to account portal
             </button>
-            <p className="font-body text-body-sm text-light-on-surface-variant">
-              Admin access is hidden from public pages. Open <span className="font-mono">/admin/login</span> directly.
-            </p>
           </div>
         </div>
       </main>
 
       <footer className="max-w-6xl w-full mx-auto text-center">
         <p className="font-body text-body-sm text-light-on-surface-variant">
-          Ehtshamul Portfolio CMS · Supabase PostgreSQL
+          DynaFolio Portfolio CMS · Admin account
         </p>
       </footer>
     </div>

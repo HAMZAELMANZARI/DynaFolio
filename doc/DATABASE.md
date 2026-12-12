@@ -65,7 +65,8 @@ provide an atomic, service-role-only lock so the first admin can only be created
 
 RLS is enabled on all content, identity and support tables. Summary of policy intent:
 
-- **Content:** owner-only `for all` policies (`owner_id = auth.uid()`); public read of
+- **Content:** one SELECT policy per table (owner or `Published`) plus owner-scoped
+  INSERT/UPDATE/DELETE policies (`owner_id = (select auth.uid())`); public read of
   `Published` projects, blogs, tech stacks and the site profile.
 - **Messages:** public inserts are revoked; delivery happens server-side. Owners read/
   manage their own.
@@ -108,6 +109,7 @@ Apply in order (Supabase CLI applies them automatically):
 | `20261201000000_admin_bootstrap_guard.sql` | Atomic first-admin claim |
 | `20261201010000_secure_function_privileges.sql` | Move helpers to `private` schema, re-point policies |
 | `20261201020000_seed_content_owner.sql` | Assign seeded content to the seed admin |
+| `20261206000000_optimize_rls_policies.sql` | Merge duplicate permissive policies and cache `auth.uid()`/role checks per query |
 
 ## Seed data
 

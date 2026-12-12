@@ -321,9 +321,7 @@ export function UserAccount({ onNavigate, initialMode }: UserAccountProps) {
           <div className="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
               <div className="flex items-center gap-gutter-sm mb-gutter-xs">
-                <span className="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-label-lg">
-                  E
-                </span>
+                <img src="/favicon.svg" alt="logo of DynaFolio" aria-hidden="true" className="w-9 h-9 rounded-lg" />
                 <span className="font-mono text-mono-sm text-light-secondary">
                   {mode === 'signup' ? 'Create account' : 'Welcome back'}
                 </span>
@@ -445,20 +443,13 @@ export function UserAccount({ onNavigate, initialMode }: UserAccountProps) {
                   ? 'Already have an account? Sign in'
                   : 'New here? Create an account'}
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/admin/login')}
-                className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface cursor-pointer text-left"
-              >
-                Administrator? Open the admin portal
-              </button>
             </div>
           </div>
         </main>
 
         <footer className="max-w-6xl w-full mx-auto text-center">
           <p className="font-body text-body-sm text-light-on-surface-variant">
-            Ehtshamul Portfolio CMS · User account portal
+            DynaFolio Portfolio CMS · User account portal
           </p>
         </footer>
       </div>

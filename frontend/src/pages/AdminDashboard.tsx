@@ -68,7 +68,7 @@ export function AdminDashboard({ onNavigate }: AdminDashboardProps) {
         <div className="p-gutter-lg flex flex-col gap-gutter-xl">
           <div className="flex items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
-              <span className="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-mono text-label-md">E</span>
+              <img src="/favicon.svg" alt="logo of DynaFolio" aria-hidden="true" className="w-9 h-9 rounded-lg" />
               <div>
                 <p className="font-headline text-title-md text-light-on-surface">Admin Panel</p>
                 <p className="font-mono text-mono-sm text-light-on-surface-variant">Team & Issues</p>
